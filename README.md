@@ -6,7 +6,7 @@ This is the WebView app: it shows your server's own web interface, so every serv
 
 ## Install
 
-- **Google Play:** coming soon.
+- **Google Play:** [OpenNVR on Google Play](https://play.google.com/store/apps/details?id=org.opennvr.android)
 - **APK:** download `app-opennvr-release.apk` from the [latest release](https://github.com/open-nvr/open-nvr-wv-android/releases/latest) and open it on your phone. Android asks once to allow installs from your browser or file manager.
 
 The Play version and the APK are signed with the same key, so either one installs over the other and keeps your settings.
