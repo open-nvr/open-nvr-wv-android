@@ -1,0 +1,11 @@
+.gradle/
+build/
+local.properties
+*.jks
+*.keystore
+keystore.properties
+.idea/
+*.iml
+
+# Play Console paste-in text: holds the reviewer sign-in details
+store/listing.md

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OpenNVR</string>
+
+    <string name="setup_title">Connect to your server</string>
+    <string name="setup_text">Enter the address of your server. You only do this once.</string>
+    <string name="setup_hint">For example 192.168.1.50</string>
+    <string name="setup_connect">Connect</string>
+    <string name="setup_bad_address">Enter the server address, for example 192.168.1.50</string>
+    <string name="setup_not_trusted">The certificate was not trusted, so nothing was loaded.</string>
+
+    <string name="error_title">Can\'t reach the server</string>
+    <string name="error_retry">Try again</string>
+    <string name="error_change">Change server</string>
+
+    <string name="trust_title_new">Trust this server?</string>
+    <string name="trust_title_changed">The server\'s certificate has changed</string>
+    <string name="trust_text_new">%1$s uses a private certificate. That is normal for a server on your own network.\n\nTrust it only if this is your own server. The app remembers this certificate and warns you if it ever changes.</string>
+    <string name="trust_text_changed">%1$s now presents a different certificate from the one you trusted before.\n\nThis is expected after the server\'s certificate was renewed or the server was reinstalled. If nobody changed the server, do not continue: someone may be intercepting the connection.</string>
+    <string name="trust_details">Issued to: %1$s\nIssued by: %2$s\nValid until: %3$s\n\nSHA-256 fingerprint:\n%4$s</string>
+    <string name="trust_accept">Trust and continue</string>
+    <string name="trust_accept_changed">Trust the new certificate</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="menu_title">%1$s</string>
+    <string name="menu_reload">Reload</string>
+    <string name="menu_change">Change server</string>
+    <string name="menu_exit">Exit</string>
+
+    <string name="download_started">Downloading %1$s…</string>
+    <string name="download_done">Saved to Downloads: %1$s</string>
+    <string name="download_failed">Download failed: %1$s</string>
+</resources>
