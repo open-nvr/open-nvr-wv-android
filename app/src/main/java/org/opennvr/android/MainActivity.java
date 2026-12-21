@@ -4,6 +4,7 @@ import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -30,6 +31,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Toast;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ProgressBar;
@@ -118,6 +120,7 @@ public class MainActivity extends Activity {
         });
         findViewById(R.id.retry).setOnClickListener(v -> open(serverBase));
         findViewById(R.id.change).setOnClickListener(v -> showSetup(null));
+        findViewById(R.id.privacy).setOnClickListener(v -> openPrivacyPolicy());
 
         String saved = prefs.getString(KEY_SERVER, null);
         if (saved == null) {
@@ -519,6 +522,7 @@ public class MainActivity extends Activity {
         final String[] items = {
                 getString(R.string.menu_reload),
                 getString(R.string.menu_change),
+                getString(R.string.privacy_policy),
                 getString(R.string.menu_exit),
         };
         new AlertDialog.Builder(this)
@@ -527,9 +531,20 @@ public class MainActivity extends Activity {
                 .setItems(items, (d, which) -> {
                     if (which == 0) open(serverBase);
                     else if (which == 1) showSetup(null);
+                    else if (which == 2) openPrivacyPolicy();
                     else finish();
                 })
                 .show();
+    }
+
+    /** Google Play wants the privacy policy reachable inside the app too.
+     *  It opens in the browser: the WebView is only for the user's server. */
+    private void openPrivacyPolicy() {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.privacy_url))));
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, getString(R.string.privacy_url), Toast.LENGTH_LONG).show();
+        }
     }
 
     @Override
