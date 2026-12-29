@@ -12,6 +12,8 @@
     <!-- Televisions: no touch screen, and an entry on the TV home screen. -->
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <uses-feature android:name="android.software.leanback" android:required="false" />
+    <!-- The TV screen is landscape-only; without this line Play hides the app from devices that do not declare landscape. -->
+    <uses-feature android:name="android.hardware.screen.landscape" android:required="false" />
 
     <application
         android:allowBackup="false"
