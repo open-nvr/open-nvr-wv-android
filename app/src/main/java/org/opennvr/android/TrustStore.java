@@ -25,10 +25,10 @@ import java.util.Set;
  * from then on lets only that certificate through for that host. A
  * different certificate is a new question to the user.
  */
-final class TrustStore {
+public final class TrustStore {
     private final SharedPreferences prefs;
 
-    TrustStore(Context context) {
+    public TrustStore(Context context) {
         prefs = context.getSharedPreferences("trusted_certs", Context.MODE_PRIVATE);
     }
 
@@ -40,23 +40,23 @@ final class TrustStore {
         return prefs.getStringSet(key(host), Collections.<String>emptySet());
     }
 
-    boolean hasPins(String host) {
+    public boolean hasPins(String host) {
         return host != null && !pins(host).isEmpty();
     }
 
-    boolean isTrusted(String host, String fingerprint) {
+    public boolean isTrusted(String host, String fingerprint) {
         return host != null && fingerprint != null && pins(host).contains(fingerprint);
     }
 
     /** Replaces what was trusted for the host: one certificate per server. */
-    void trust(String host, String fingerprint) {
+    public void trust(String host, String fingerprint) {
         Set<String> next = new HashSet<>();
         next.add(fingerprint);
         prefs.edit().putStringSet(key(host), next).apply();
     }
 
     /** SHA-256 of the certificate, lower-case hex, or null. */
-    static String fingerprint(X509Certificate cert) {
+    public static String fingerprint(X509Certificate cert) {
         try {
             byte[] digest = MessageDigest.getInstance("SHA-256").digest(cert.getEncoded());
             StringBuilder sb = new StringBuilder(digest.length * 2);
@@ -68,7 +68,7 @@ final class TrustStore {
     }
 
     /** "AB:CD:…" in rows of eight bytes, as a person compares it. */
-    static String display(String fingerprint) {
+    public static String display(String fingerprint) {
         StringBuilder sb = new StringBuilder();
         String up = fingerprint.toUpperCase(Locale.ROOT);
         for (int i = 0; i < up.length(); i += 2) {

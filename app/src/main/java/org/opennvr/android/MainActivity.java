@@ -108,6 +108,13 @@ public class MainActivity extends Activity {
         fitSystemBars(findViewById(R.id.root));
         setUpWebView();
 
+        // An app built for Android 16 no longer gets onBackPressed there:
+        // without this, Back closes the app instead of going back a page.
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::onBackPressed);
+        }
+
         findViewById(R.id.connect).setOnClickListener(v -> connectFromSetup());
         address.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_GO
@@ -135,7 +142,7 @@ public class MainActivity extends Activity {
     // ---- server address ---------------------------------------------------
 
     /** "192.168.1.50", "nvr.local:8443", "https://host/x" → "https://host[:port]"; null if unusable. */
-    static String normalise(String input) {
+    public static String normalise(String input) {
         if (input == null) return null;
         String s = input.trim();
         if (s.isEmpty() || s.contains(" ")) return null;
