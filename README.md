@@ -21,6 +21,20 @@ Needs Android 8.0 or newer and an OpenNVR server the phone can reach (on the sam
 
 To switch to another server, press Back until you reach the first page: the app then offers **Reload**, **Change server** and **Exit**. **Change server** is also on the screen shown when the server can't be reached.
 
+## On a television
+
+On Android TV and Google TV the same app starts with screens made for the remote, because the web interface needs touch or a mouse:
+
+- **Cameras:** every camera as a tile with a recent picture. OK opens it live, full screen; left and right step through the cameras.
+- **Multi-view:** four cameras at once, live. Press past the left or right edge for the next four.
+- **Tour:** cycles through the cameras, 15 seconds each, skipping the ones that are offline.
+- **Alerts** and **Events:** newest first, with the picture of the selected entry. Events can be narrowed by day, camera and kind of object. OK plays the recording around that moment.
+- **Recordings:** from a live camera, press OK and choose **Recordings**. Left and right move 10 seconds (hold for a minute at a time), up and down change the speed from 0.5× to 8×, OK pauses. Hold OK to jump to an hour or another day. The bar along the bottom shows the day and where there is footage.
+
+Sign in on the first screen with the server address, your user name and password, and the code from your authenticator app if your account uses one. An account that has not yet set up two-step sign-in must do that once in the web interface or on a phone.
+
+The television screens are new. They have run on one Android TV set against a test server; H.265 recordings, tour mode and sound are not yet checked.
+
 ## Privacy
 
 The app talks only to the server you enter. It has no analytics, ads, tracking or crash reporting. See [PRIVACY.md](PRIVACY.md).
